@@ -5,6 +5,7 @@
   "packages": {
     "experiments/nemotron-opencode": {
       "release-type": "simple",
+      "version-file": "VERSION",
       "component": "nemotron-opencode"
     }
   }
