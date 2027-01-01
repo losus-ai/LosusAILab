@@ -10,5 +10,5 @@ Docs for the LosusAILab repo: versioned local-LLM and agent experiments behind t
 - [nemotron-opencode experiment](specs/nemotron-opencode.md)
 
 ## Plans
-- [0001 nemotron-opencode](plans/0001-nemotron-opencode.md)
+- [0001 nemotron-opencode](plans/archive/0001-nemotron-opencode.md)
 - [TODO](plans/TODO.md)

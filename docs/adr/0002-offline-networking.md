@@ -33,7 +33,7 @@ Chosen option: "vLLM and OpenCode in Docker Compose on an internal-only network"
 
 ### Confirmation
 
-Pending. The verification tasks and the offline check in [plan 0001](../plans/0001-nemotron-opencode.md) have not been run.
+Pending. The verification tasks and the offline check in [plan 0001](../plans/archive/0001-nemotron-opencode.md) have not been run.
 
 ## More Information
 

@@ -1,5 +1,5 @@
 ---
-status: active
+status: archived
 date: 2027-01-01
 specs: [specs/nemotron-opencode.md]
 adr: [adr/0001-repo-layout-and-versioning.md, adr/0002-offline-networking.md]
@@ -9,7 +9,7 @@ adr: [adr/0001-repo-layout-and-versioning.md, adr/0002-offline-networking.md]
 
 ## Goal
 
-Run the [nemotron-opencode experiment](../specs/nemotron-opencode.md) offline on the Spark and release its first version.
+Run the [nemotron-opencode experiment](../../specs/nemotron-opencode.md) offline on the Spark and release its first version.
 
 ## Context
 
@@ -80,3 +80,11 @@ Applied 2027-01-01 and checked by running the compose file under a temporary pro
 ### Release
 
 2027-01-01: the `losus-ai` organization was set to let Actions create pull requests. [PR #2](https://github.com/losus-ai/LosusAILab/pull/2) was merged (`840ae54`), and release-please published [nemotron-opencode/v1.0.0](https://github.com/losus-ai/LosusAILab/releases/tag/nemotron-opencode/v1.0.0). At that tag, `VERSION` is `1.0.0` and `experiment.json` says `tested`.
+
+### Follow-ups at archive
+
+Carried from `TODO.md`; none of them are tasks of this plan.
+
+- Link the tagged release from the YouTube episode README.
+- Decide on a Claude Code (Anthropic Messages API) route as a second experiment. Deferred: later experiment.
+- Nemotron 3 Super experiment. Deferred: out of scope for this one.
