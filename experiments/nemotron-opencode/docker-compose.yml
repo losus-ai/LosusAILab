@@ -1,0 +1,64 @@
+# Local Nemotron + OpenCode, fully offline at runtime.
+# Step 1 (needs internet, once):  docker compose --profile download run --rm download
+# Step 2 (offline):               docker compose up -d vllm
+# Step 3 (offline coding agent):  docker compose run --rm opencode
+
+name: nemotron-local
+
+networks:
+  llm-net:
+    internal: true        # no route to the internet
+
+volumes:
+  hf-cache:
+
+services:
+  download:               # one-time weight download on a normal network
+    profiles: [download]
+    image: python:3.12-slim
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    command: >
+      sh -c "pip install -q huggingface_hub &&
+             hf download ${MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8}"
+
+  vllm:
+    image: vllm/vllm-openai:v0.20.0
+    networks: [llm-net]
+    ipc: host
+    shm_size: 16g
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      --model ${MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8}
+      --served-model-name nemotron-3-nano
+      --host 0.0.0.0 --port 8000
+      --trust-remote-code
+      --max-model-len 65536
+      --gpu-memory-utilization 0.6
+      --enable-auto-tool-choice
+      --tool-call-parser ${TOOL_PARSER:-CHECK_MODEL_CARD}
+    restart: unless-stopped
+
+  opencode:
+    build: ./opencode
+    networks: [llm-net]
+    depends_on: [vllm]
+    stdin_open: true
+    tty: true
+    volumes:
+      - ${WORKSPACE:-./workspace}:/workspace

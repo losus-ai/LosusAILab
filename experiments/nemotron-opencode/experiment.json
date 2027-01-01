@@ -1,0 +1,9 @@
+{
+  "name": "nemotron-opencode",
+  "title": "Nemotron 3 Nano + OpenCode, fully offline",
+  "status": "draft",
+  "hardware": "NVIDIA DGX Spark (GB10, 128 GB)",
+  "models": ["nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"],
+  "stack": ["vLLM", "OpenCode", "Docker Compose"],
+  "episode": ""
+}

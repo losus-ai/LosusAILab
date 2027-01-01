@@ -1,0 +1,14 @@
+# LosusAILab docs
+
+Docs for the LosusAILab repo: versioned local-LLM and agent experiments behind the Losus AI Lab YouTube channel.
+
+## ADRs
+- [0001 Repo layout and versioning](adr/0001-repo-layout-and-versioning.md)
+- [0002 Offline experiment networking](adr/0002-offline-networking.md)
+
+## Specs
+- [nemotron-opencode experiment](specs/nemotron-opencode.md)
+
+## Plans
+- [0001 nemotron-opencode](plans/0001-nemotron-opencode.md)
+- [TODO](plans/TODO.md)
