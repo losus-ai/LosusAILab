@@ -33,7 +33,7 @@ Run the verification tasks first and build nothing until their results are recor
 - [x] Build and run the `opencode` service; run a small coding task in `workspace/`
 - [x] Prove offline: the `opencode` and `vllm` containers cannot reach the internet
 - [x] Record results in `experiments/nemotron-opencode/README.md`; set `experiment.json` status to `tested`
-- [ ] Enable release-please permissions in GitHub settings ("Allow GitHub Actions to create and approve pull requests"); tag the first release
+- [x] Enable release-please permissions in GitHub settings ("Allow GitHub Actions to create and approve pull requests"); tag the first release
 
 ## Notes
 
@@ -75,4 +75,8 @@ Applied 2027-01-01 and checked by running the compose file under a temporary pro
 - `docker compose up -d vllm`: started; `/v1/models` listed `nemotron-3-nano`; chat completion finished with `stop`.
 - OpenCode coding task in `workspace/`: `node --test` 3 passed, 0 failed, re-run outside OpenCode.
 - Offline: `fetch` from `opencode` and TCP or DNS from `vllm` all failed to reach outside addresses; `vllm` has no default route; the network is `internal=true`.
-- Step 6 is not done.
+- Step 6 was done after this run, see Release.
+
+### Release
+
+2027-01-01: the `losus-ai` organization was set to let Actions create pull requests. [PR #2](https://github.com/losus-ai/LosusAILab/pull/2) was merged (`840ae54`), and release-please published [nemotron-opencode/v1.0.0](https://github.com/losus-ai/LosusAILab/releases/tag/nemotron-opencode/v1.0.0). At that tag, `VERSION` is `1.0.0` and `experiment.json` says `tested`.

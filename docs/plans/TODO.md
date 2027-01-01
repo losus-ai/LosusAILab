@@ -15,14 +15,12 @@
 - [x] Build and run the `opencode` service; run a small coding task in `workspace/`
 - [x] Prove offline: the `opencode` and `vllm` containers cannot reach the internet
 - [x] Record results in `experiments/nemotron-opencode/README.md`; set `experiment.json` status to `tested`
-- [ ] Enable release-please permissions in GitHub settings ("Allow GitHub Actions to create and approve pull requests"); tag the first release
+- [x] Enable release-please permissions in GitHub settings ("Allow GitHub Actions to create and approve pull requests"); tag the first release
 
 ## Next steps
 
 ### 0001 Nemotron OpenCode
 
-1. Allow Actions to create pull requests, then release (last build task).
-2. Create `losus-ai/LosusAILab` on GitHub and push.
-3. Link the tagged release from the YouTube episode README.
-4. Decide on a Claude Code (Anthropic Messages API) route as a second experiment. Deferred: later experiment.
-5. Nemotron 3 Super experiment. Deferred: out of scope for this one.
+1. Link the tagged release from the YouTube episode README.
+2. Decide on a Claude Code (Anthropic Messages API) route as a second experiment. Deferred: later experiment.
+3. Nemotron 3 Super experiment. Deferred: out of scope for this one.
