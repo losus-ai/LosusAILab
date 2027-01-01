@@ -1,0 +1,4 @@
+@host = http://localhost:8000
+
+### List models served by vLLM
+GET {{host}}/v1/models

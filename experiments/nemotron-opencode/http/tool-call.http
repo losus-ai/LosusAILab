@@ -1,0 +1,19 @@
+@host = http://localhost:8000
+
+### Tool call: expect finish_reason "tool_calls" and a read_file call
+POST {{host}}/v1/chat/completions
+Content-Type: application/json
+
+{
+  "model": "nemotron-3-nano",
+  "messages": [{"role": "user", "content": "What is in the file notes.txt? Use the tool."}],
+  "tools": [{
+    "type": "function",
+    "function": {
+      "name": "read_file",
+      "description": "Read a file",
+      "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}
+    }
+  }],
+  "max_tokens": 1000
+}

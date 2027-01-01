@@ -1,0 +1,22 @@
+@host = http://localhost:8000
+
+### Chat completion
+POST {{host}}/v1/chat/completions
+Content-Type: application/json
+
+{
+  "model": "nemotron-3-nano",
+  "messages": [{"role": "user", "content": "Write a small Python function that reverses a list."}],
+  "max_tokens": 1000
+}
+
+### Chat completion with reasoning off
+POST {{host}}/v1/chat/completions
+Content-Type: application/json
+
+{
+  "model": "nemotron-3-nano",
+  "messages": [{"role": "user", "content": "Explain Python list comprehensions in two sentences."}],
+  "chat_template_kwargs": {"enable_thinking": false},
+  "max_tokens": 500
+}

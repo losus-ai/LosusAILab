@@ -22,7 +22,8 @@ services:
       - hf-cache:/root/.cache/huggingface
     command: >
       sh -c "pip install -q huggingface_hub &&
-             hf download ${MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8}"
+             hf download ${MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8} &&
+             hf download ${MODEL:-nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8} nano_v3_reasoning_parser.py --local-dir /root/.cache/huggingface/plugins"
 
   vllm:
     image: vllm/vllm-openai:v0.20.0
@@ -51,7 +52,9 @@ services:
       --max-model-len 65536
       --gpu-memory-utilization 0.6
       --enable-auto-tool-choice
-      --tool-call-parser ${TOOL_PARSER:-CHECK_MODEL_CARD}
+      --tool-call-parser ${TOOL_PARSER:-qwen3_coder}
+      --reasoning-parser-plugin /root/.cache/huggingface/plugins/nano_v3_reasoning_parser.py
+      --reasoning-parser nano_v3
     restart: unless-stopped
 
   opencode:

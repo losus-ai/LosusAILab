@@ -4,12 +4,12 @@
 
 [Plan](0001-nemotron-opencode.md)
 
-- [ ] Confirm native Docker: `docker context ls` shows `default`; `docker info` lists the `nvidia` runtime; a CUDA base image runs `nvidia-smi` with `--gpus all`
-- [ ] Confirm free disk and memory; check what else uses the GPU (for example the gemma4 container) and pick a safe `--gpu-memory-utilization`
-- [ ] Check the NVIDIA Nemotron-on-Spark playbook and the model card for the exact vLLM image tag, flags, `--tool-call-parser`, and reasoning parser
-- [ ] Check that the vLLM image actually starts this checkpoint on GB10
-- [ ] Check OpenCode docs for the config keys (`share`, `autoupdate`, `small_model`, provider options) and any startup network calls
-- [ ] Confirm the LosusAILab scaffold matches these docs
+- [x] Confirm native Docker: `docker context ls` shows `default`; `docker info` lists the `nvidia` runtime; a CUDA base image runs `nvidia-smi` with `--gpus all`
+- [x] Confirm free disk and memory; check what else uses the GPU (for example the gemma4 container) and pick a safe `--gpu-memory-utilization`
+- [x] Check the NVIDIA Nemotron-on-Spark playbook and the model card for the exact vLLM image tag, flags, `--tool-call-parser`, and reasoning parser
+- [x] Check that the vLLM image actually starts this checkpoint on GB10
+- [x] Check OpenCode docs for the config keys (`share`, `autoupdate`, `small_model`, provider options) and any startup network calls
+- [x] Confirm the LosusAILab scaffold matches these docs
 - [ ] Place the scaffold in the repo and fix any compose or config values found wrong in verification
 - [ ] Download weights (`docker compose --profile download run --rm download`), `docker compose up -d vllm`, test `/v1/models` and a chat completion from a container on `llm-net`
 - [ ] Build and run the `opencode` service; run a small coding task in `workspace/`
@@ -21,7 +21,7 @@
 
 ### 0001 Nemotron OpenCode
 
-1. Run the verification tasks, then build.
+1. Fix the scaffold items in the plan's Result log, then build.
 2. Create `losus-ai/LosusAILab` on GitHub and push.
 3. Link the tagged release from the YouTube episode README.
 4. Decide on a Claude Code (Anthropic Messages API) route as a second experiment. Deferred: later experiment.

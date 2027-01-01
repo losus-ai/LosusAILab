@@ -7,7 +7,9 @@ permissions:
   pull-requests: write
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Pinned rather than ubuntu-latest, which moves to Ubuntu 26 from 2026-10-19
+    # (https://github.com/actions/runner-images/issues/14748). Bump deliberately.
+    runs-on: ubuntu-24.04
     steps:
       - uses: googleapis/release-please-action@v4
         with:
