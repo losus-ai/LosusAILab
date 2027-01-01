@@ -3,7 +3,15 @@
 Nemotron 3 Nano served by vLLM on a DGX Spark, driven by OpenCode, on a Docker
 network with no internet route.
 
-Status: draft. Not yet tested on hardware.
+Status: tested on a DGX Spark, 2027-01-01.
+
+## Results
+- vLLM `v0.20.0` serves the FP8 checkpoint at 65536 context; with `--gpu-memory-utilization 0.6` it took about 73 GiB.
+- `/v1/models` and a chat completion answered from a container on `llm-net`.
+- OpenCode 1.19.6 wrote a `slugify` function that passed its three tests, in under a minute.
+- Offline: the `opencode` and `vllm` containers reached none of the outside addresses tried, and `vllm` has no default route.
+- Earlier trials were not perfect: 4 of 5 search-and-edit runs fixed the bug (the fifth asked for detail), and one run
+  printed a tool call as text. These are small tasks, not a measure of larger agent work.
 
 ## Run
 1. `cp .env.example .env` and set `HF_TOKEN` if needed. The parsers default to the model card's values.

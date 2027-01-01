@@ -28,11 +28,11 @@ Run the verification tasks first and build nothing until their results are recor
 
 ### Build
 
-- [ ] Place the scaffold in the repo and fix any compose or config values found wrong in verification
-- [ ] Download weights (`docker compose --profile download run --rm download`), `docker compose up -d vllm`, test `/v1/models` and a chat completion from a container on `llm-net`
-- [ ] Build and run the `opencode` service; run a small coding task in `workspace/`
-- [ ] Prove offline: the `opencode` and `vllm` containers cannot reach the internet
-- [ ] Record results in `experiments/nemotron-opencode/README.md`; set `experiment.json` status to `tested`
+- [x] Place the scaffold in the repo and fix any compose or config values found wrong in verification
+- [x] Download weights (`docker compose --profile download run --rm download`), `docker compose up -d vllm`, test `/v1/models` and a chat completion from a container on `llm-net`
+- [x] Build and run the `opencode` service; run a small coding task in `workspace/`
+- [x] Prove offline: the `opencode` and `vllm` containers cannot reach the internet
+- [x] Record results in `experiments/nemotron-opencode/README.md`; set `experiment.json` status to `tested`
 - [ ] Enable release-please permissions in GitHub settings ("Allow GitHub Actions to create and approve pull requests"); tag the first release
 
 ## Notes
@@ -67,3 +67,12 @@ Applied 2027-01-01 and checked by running the compose file under a temporary pro
 - Search-and-edit trials: 4 of 5 fixed the bug; in the other the model asked what to add, as the prompt ("so it adds") was terse. One earlier run printed a tool call as plain text.
 - Open: the host can still reach vLLM by container IP, which ADR 0002 does not say. `TOOL_PARSER=` in `.env.example` is unchanged; the compose default applies.
 
+### Build run
+
+2027-01-01, project `nemotron-local`, steps 1 to 5.
+
+- Download: weights and parser plugin saved to the project volume.
+- `docker compose up -d vllm`: started; `/v1/models` listed `nemotron-3-nano`; chat completion finished with `stop`.
+- OpenCode coding task in `workspace/`: `node --test` 3 passed, 0 failed, re-run outside OpenCode.
+- Offline: `fetch` from `opencode` and TCP or DNS from `vllm` all failed to reach outside addresses; `vllm` has no default route; the network is `internal=true`.
+- Step 6 is not done.
