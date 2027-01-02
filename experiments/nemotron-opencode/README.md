@@ -3,18 +3,18 @@
 Nemotron 3 Nano served by vLLM on a DGX Spark, driven by OpenCode, on a Docker
 network with no internet route.
 
-Status: tested on a DGX Spark, 2027-01-01.
+Runs **OpenCode 2.7.0** (`@opencode/cli`, pinned in `opencode/Dockerfile`). Status: tested on a DGX Spark, 2027-01-02.
 
 ## Results
-OpenCode is now 2.7.0. Checked on 2027-01-01, offline: it fixed a one-line bug, `root.zsh check` passed, the global
-rules loaded and a shell command with nobody to approve it was refused. The measurements below are from 1.19.6.
+On OpenCode 2.7.0, offline:
 
-- vLLM `v0.20.0` serves the FP8 checkpoint at 65536 context; with `--gpu-memory-utilization 0.6` it took about 73 GiB.
-- `/v1/models` and a chat completion answered from a container on `llm-net`.
-- OpenCode 1.19.6 wrote a `slugify` function that passed its three tests, in under a minute.
-- Offline: the `opencode` and `vllm` containers reached none of the outside addresses tried, and `vllm` has no default route.
-- Earlier trials were not perfect: 4 of 5 search-and-edit runs fixed the bug (the fifth asked for detail), and one run
-  printed a tool call as text. These are small tasks, not a measure of larger agent work.
+- It fixed a one-line bug, and `root.zsh check` passed: hidden files read as empty and there was no internet.
+- The global rules loaded, and a shell command with nobody to approve it was refused.
+- `/plan-bash` answered correctly for an archived plan (14 s) and for a plan with open tasks (25 s).
+- The web app from `web.zsh` answered prompts in a browser on a Mac over Tailscale.
+- vLLM `v0.20.0` serves the FP8 checkpoint; at 65536 context with `--gpu-memory-utilization 0.6` it took about 73 GiB.
+
+These are small tasks, not a measure of larger agent work.
 
 ## Run
 1. `cp .env.example .env` and set `HF_TOKEN` if needed. The parsers default to the model card's values.
@@ -37,13 +37,14 @@ rules loaded and a shell command with nobody to approve it was refused. The meas
 ## On your whole project root
 `zsh root.zsh` opens the container's OpenCode on `~/LosusAI/Projects` (or `ROOT=...`). `zsh root.zsh check` proves
 the hidden files read as empty and there is no internet.
-- Files and folders with secret-like names, and every `.git`, are hidden. Your global `CLAUDE.md` rules are loaded.
+- Files and folders with secret-like names, and every `.git`, are hidden. Your global `CLAUDE.md` rules are loaded, except those about tickets,
+  email and message drafts.
 - It asks before each shell command or edit. The container has no `git`, Docker or database tools.
-- If you have the Claude Code plugins `plan-bash`, `bug-bash`, `planning-docs` and `docs-hub`, their skills and a
+- If you have the Claude Code plugins `plan-bash`, `planning-docs` and `docs-hub`, their skills and a
   `/docs-check <path/to/docs>` command are added. The container compares with a copy of the docs as committed when
   it started, never `.git`. When you exit, the same check runs on the host for docs with uncommitted changes.
 - Not covered: a secret pasted into an ordinary file, and files created or renamed after it starts.
-- The context window is now 131072 (`MAX_LEN`). The results above were measured at 65536.
+- The context window is 131072 (`MAX_LEN`).
 
 In a session, `/plan-bash 7` checks one numbered plan and `/docs-check docs` checks a docs folder. From a folder that
 holds several projects, add the project: `/plan-bash 7 losus-ai/LosusAILab`.
@@ -75,12 +76,18 @@ Mac, with remote development to the Spark, from plugin **2.17.1**, but **prompts
 
 ![OpenCode Web Panel settings: Dedicated Server with a custom executable path](images/opencode-web-panel-settings.png)
 
-Use `panel.zsh`, not the `panel-tailnet.zsh` shown in the screenshot: the plugin does not accept a Tailscale address
-and gives up after 60 seconds.
+The panel loads the project with the local model selected. With 2.17.1, a prompt sent from here does not reach the
+server yet ([plugin issue #26](https://github.com/moritzfl/intellij-opencode-web-panel/issues/26), open):
+
+![The OpenCode panel loaded in PyCharm with Nemotron 3 Nano selected and a prompt typed](images/opencode-web-panel.png)
 
 ## Test requests
 `http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
-`zsh http/tunnel.zsh` first (on the machine that runs the client), with `vllm` up.
+`zsh http/tunnel.zsh` first and leave it running, with `vllm` up. Run it on the machine that sends the requests: under
+JetBrains remote development that is the Spark, even when the IDE window is on a Mac.
+
+From a shell on the Spark, `zsh http/curl.zsh` (or `chat "a question"`, or `tool`) sends the same kind of requests with
+`curl`, with no forward needed.
 
 ## GPU and memory in nvtop
 

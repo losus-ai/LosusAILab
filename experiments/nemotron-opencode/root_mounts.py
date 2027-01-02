@@ -54,13 +54,17 @@ volumes += [{"type": "tmpfs", "target": esc(inside(d))} for d in sorted(dirs)]
 
 rules = out / "rules"
 rules.mkdir(parents=True, exist_ok=True)
+for old in rules.glob("*.md"):  # this script's own copies from an earlier start
+    old.unlink()
+# tickets, email and messages: nothing here uses them, and they crowd a small model
+SKIP = re.compile(r"bug-bash|jira|email|dm-pbcopy")
 home = pathlib.Path.home()
 top = home / ".claude/CLAUDE.md"
 if top.exists():
     text = top.read_text()
     (rules / "00-global.md").write_text(re.sub(r"^@.*\n", "", text, flags=re.M))
     for i, ref in enumerate(re.findall(r"^@~/(\S+)", text, re.M), 1):
-        if (home / ref).is_file():
+        if (home / ref).is_file() and not SKIP.search(ref):
             (rules / f"{i:02d}-{pathlib.Path(ref).name}").write_text((home / ref).read_text())
 
 config = json.loads(pathlib.Path("opencode/opencode.json").read_text())
@@ -88,7 +92,7 @@ def find(plugin, path, repo_path):
     return repo / repo_path if (repo / repo_path).exists() else None
 
 extras = [("/home/node/.claude/skills/" + name, find(name, "skills/" + name, f"{name}/plugins/{name}/skills/{name}"))
-          for name in ("plan-bash", "bug-bash")]
+          for name in ("plan-bash",)]
 extras.append(("/home/node/.claude/skills/planning-docs", find("planning-docs", "skills/planning-docs",
                                                               "docs/skill/planning-docs")))
 checker = find("docs-hub", "scripts/docs_check.py", "docs-hub/plugins/docs-hub/scripts/docs_check.py")
