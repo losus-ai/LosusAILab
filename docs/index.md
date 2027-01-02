@@ -11,4 +11,5 @@ Docs for the LosusAILab repo: versioned local-LLM and agent experiments behind t
 
 ## Plans
 - [0001 nemotron-opencode](plans/archive/0001-nemotron-opencode.md)
+- [0002 OpenCode Web Panel in JetBrains](plans/0002-opencode-jetbrains-panel.md)
 - [TODO](plans/TODO.md)
