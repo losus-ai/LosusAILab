@@ -45,6 +45,9 @@ the hidden files read as empty and there is no internet.
 - Not covered: a secret pasted into an ordinary file, and files created or renamed after it starts.
 - The context window is now 131072 (`MAX_LEN`). The results above were measured at 65536.
 
+In a session, `/plan-bash 7` checks one numbered plan and `/docs-check docs` checks a docs folder. From a folder that
+holds several projects, add the project: `/plan-bash 7 losus-ai/LosusAILab`.
+
 ## Keep `opencode` guarded on the host
 Remove any host install and link `opencode-guarded.zsh` as `~/.local/bin/opencode`, so the command always starts the
 container. Steps and limits: [guarded OpenCode](../../docs/process/guarded-opencode.md).

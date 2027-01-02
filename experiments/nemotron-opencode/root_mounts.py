@@ -75,7 +75,7 @@ volumes += [
     for name, target in [("rules", "/home/node/rules"), ("masked.txt", "/home/node/masked.txt"),
                          ("opencode.json", "/home/node/.config/opencode/opencode.json")]
 ]
-# Claude Code plugin skills that work in this container, and the /docs-check command. The installed
+# Claude Code plugin skills that work in this container, and the /docs-check and /plan-bash commands. The installed
 # plugin wins; a checkout of the plugin repo (CLAUDE_PLUGINS) covers what is not installed.
 cache = home / ".claude/plugins/cache/losus-ai"
 repo = pathlib.Path(os.environ.get("CLAUDE_PLUGINS", home / "LosusAI/Projects/Claude/claude-code-plugins"))
@@ -94,7 +94,8 @@ extras.append(("/home/node/.claude/skills/planning-docs", find("planning-docs", 
 checker = find("docs-hub", "scripts/docs_check.py", "docs-hub/plugins/docs-hub/scripts/docs_check.py")
 if checker:
     extras.append(("/home/node/docs-check", checker.parent))
-    extras.append(("/home/node/.config/opencode/commands", pathlib.Path("opencode/commands")))
+extras.append(("/home/node/plan-bash", pathlib.Path("opencode/plan-bash")))
+extras.append(("/home/node/.config/opencode/commands", pathlib.Path("opencode/commands")))
 volumes += [{"type": "bind", "source": esc(str(src.resolve())), "target": target, "read_only": True}
             for target, src in extras if src]
 print("Added: " + ", ".join(target.rsplit("/", 1)[1] for target, src in extras if src))
