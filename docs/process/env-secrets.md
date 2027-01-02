@@ -2,10 +2,10 @@
 
 A `.gitignore` entry keeps a file out of commits. Do not rely on it to keep an agent from reading the file.
 
-The tool behaviour below was read from the vendors' docs on 2027-01-02. Apart from the one test below, it has not been tested here, and it can change between versions.
+The tool behaviour below was read from the vendors' docs on 2027-01-02. Apart from the tests noted here, it has not been tested here, and it can change between versions.
 
 Tested 2027-01-02 with a fake file: Claude Code read a `project.env` under the home folder, and refused it once
-`Read(~/**/*.env)` was added. Shell commands were not tested.
+`Read(~/**/*.env)` was added. Shell commands were not tested with Claude Code.
 
 ## What each tool does by default
 
@@ -21,6 +21,13 @@ Assume any other agent with a shell can read any file your user account can read
 
 - zsh, and the agent you want to restrict.
 - For the container option: Docker, as used by [the guarded OpenCode process](guarded-opencode.md).
+
+## Naming
+
+End every secrets file in `.env`, with the project first and the environment in the middle: `myproject.env`,
+`myproject.local.env`, `myproject.prod.env`. One `*.env` rule covers them all, and they sort together by project.
+A `.env.` prefix (`.env.myproject`) hides the file and is missed by `*.env`. Where a framework requires a name such
+as `.env.local` inside a project, deny `*.env.*` as well, which also blocks `.env.example`.
 
 ## Steps
 
@@ -65,6 +72,24 @@ Assume any other agent with a shell can read any file your user account can read
 
 4. Where the secret matters, run the agent in a container that never mounts the env file.
 
+## A backstop for OpenCode started without the guard
+
+In `~/.config/opencode/opencode.json` (the last matching rule wins):
+
+```json
+{
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*.env", "effect": "deny" }
+  ]
+}
+```
+
+Tested 2027-01-02 with OpenCode 2.7.0 from the local image and a fake `project.env`, in non-interactive runs: without
+the rules `cat` printed the file; with them the read tool was denied and the shell command was refused. In an
+interactive session a shell command prompts instead, and approving it still shows the file. Whether a project's own
+config can override these rules has not been tested. This does not confine OpenCode the way the container does.
+
 ## What this repo's OpenCode container does
 
 [`root_mounts.py`](../../experiments/nemotron-opencode/root_mounts.py) covers secret-named files and folders inside the mounted project when the container starts. Limits:
@@ -73,8 +98,8 @@ Assume any other agent with a shell can read any file your user account can read
 - A secret file created after the container starts is not covered.
 - It protects only what runs in that container, not an OpenCode or Claude Code started on the host.
 
-The experiment's launch scripts read their own settings from `~/.config/nemotron-opencode.env`, or else
-`~/.config/losus-ai/nemotron-opencode/.env`, when one exists
+The experiment's launch scripts read their own settings from `~/.config/losus-ai/nemotron-opencode.env`, or else
+`~/.config/nemotron-opencode.env`, when one exists
 ([`env.zsh`](../../experiments/nemotron-opencode/env.zsh)).
 
 ## Related docs

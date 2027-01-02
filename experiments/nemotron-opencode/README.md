@@ -19,18 +19,17 @@ These are small tasks, not a measure of larger agent work.
 ## Run
 1. Put your settings in a file outside the repo, and set `HF_TOKEN` there if needed. The parsers default to the model card's values.
    ```zsh
-   mkdir -p ~/.config/losus-ai/nemotron-opencode
-   cp -n .env.example ~/.config/losus-ai/nemotron-opencode/.env
-   chmod 600 ~/.config/losus-ai/nemotron-opencode/.env
+   mkdir -p ~/.config/losus-ai
+   cp -n .env.example ~/.config/losus-ai/nemotron-opencode.env
+   chmod 600 ~/.config/losus-ai/nemotron-opencode.env
    ```
-   The scripts use `~/.config/nemotron-opencode.env` if you keep a single file there, then that folder's file, and
-   `.env` in this folder otherwise.
+   The scripts use that file, or else `~/.config/nemotron-opencode.env`, or else `.env` in this folder.
 2. Download weights once (needs internet): `zsh run.zsh download`
 3. Start the model (offline): `zsh run.zsh start`
 4. Coding agent: `zsh run.zsh`
 
 A `docker compose` command typed by hand does not see the outside file unless you add
-`--env-file ~/.config/losus-ai/nemotron-opencode/.env`.
+`--env-file ~/.config/losus-ai/nemotron-opencode.env`.
 
 ## Notes
 - vLLM has no published ports. Put other containers on `llm-net` to reach it. `run.zsh` also starts a relay that puts the
