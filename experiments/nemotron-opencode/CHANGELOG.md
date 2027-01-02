@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.3.0...nemotron-opencode/v1.4.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** guard the host opencode command and serve the web app on Tailscale ([be9df53](https://github.com/losus-ai/LosusAILab/commit/be9df53d82c5d875867d18cce02b0a2cf36ef587))
+
 ## [1.3.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.2.0...nemotron-opencode/v1.3.0) (2027-01-02)
 
 
