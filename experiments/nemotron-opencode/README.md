@@ -62,8 +62,9 @@ each run. Ctrl-C stops the server.
 
 ### PyCharm panel
 
-The [OpenCode Web Panel](https://plugins.jetbrains.com/plugin/32384-opencode-web-panel) works in PyCharm on the Mac,
-with remote development to the Spark, from plugin **2.17.1**. Earlier versions showed "No OpenCode server found".
+The [OpenCode Web Panel](https://plugins.jetbrains.com/plugin/32384-opencode-web-panel) **loads** in PyCharm on the
+Mac, with remote development to the Spark, from plugin **2.17.1**, but **prompts do not send yet**: the panel shows
+"can't reach OpenCode". Use `web.zsh` in a browser to work from the Mac.
 
 1. Install or update the plugin to 2.17.1 or later, then restart the IDE's remote backend.
 2. In its settings choose **Dedicated Server**, and set the custom path to `panel.zsh` in this folder.
