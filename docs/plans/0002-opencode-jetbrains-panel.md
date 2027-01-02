@@ -68,5 +68,5 @@ Findings on 2.7.0, same day (IDE: PyCharm 2026.3.1 on the Mac, remote developmen
 - `panel.zsh` set as the plugin's OpenCode path, in Dedicated Server mode, ran the server in the offline container. The plugin reported it started and loaded the page with status 200, but the panel showed "No OpenCode server found". The cause is unproven. Old browser data for port 4096 is a guess; the relay now uses 47096, and the panel has not been confirmed to work on it.
 - A signed-in headless Chrome on the Spark opened the same web app on the project, with the local model.
 - `web.zsh` serves the web app on the Spark's Tailscale address, password protected. The owner confirmed it works in a browser on the Mac. It is a route outside the plugin, not yet recorded as the chosen path.
-- A variant of `panel.zsh` that listened on the Tailscale address did not work: the plugin reported that no server address was given within 60 seconds. That it accepts only `127.0.0.1` is inferred. The variant is not committed.
+- A variant of `panel.zsh` that listened on the Tailscale address did not work: the plugin reported that no server address was given within 60 seconds. That it accepts only `127.0.0.1` is inferred. The variant is kept as `panel-tailnet.zsh` for a later try.
 - Result log: record each verification as confirmed or not reproduced.

@@ -73,7 +73,7 @@ script**, so use the browser above:
 | Custom path | Result |
 |---|---|
 | `panel.zsh` | The server started and the page loaded, but the panel showed "No OpenCode server found". |
-| A Tailscale variant, `panel-tailnet.zsh` (in the screenshot; not kept) | The plugin stopped waiting after 60 seconds: it did not accept the Tailscale address. |
+| A Tailscale variant, `panel-tailnet.zsh` (in the screenshot) | The plugin stopped waiting after 60 seconds: it did not accept the Tailscale address. |
 
 ## Test requests
 `http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
