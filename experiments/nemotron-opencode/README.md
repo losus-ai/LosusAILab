@@ -23,7 +23,8 @@ These are small tasks, not a measure of larger agent work.
    cp -n .env.example ~/.config/losus-ai/nemotron-opencode/.env
    chmod 600 ~/.config/losus-ai/nemotron-opencode/.env
    ```
-   The scripts use that file when it exists, and `.env` in this folder otherwise.
+   The scripts use `~/.config/nemotron-opencode.env` if you keep a single file there, then that folder's file, and
+   `.env` in this folder otherwise.
 2. Download weights once (needs internet): `zsh run.zsh download`
 3. Start the model (offline): `zsh run.zsh start`
 4. Coding agent: `zsh run.zsh`
