@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.2.0...nemotron-opencode/v1.3.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** add docs-check and planning skills ([851505f](https://github.com/losus-ai/LosusAILab/commit/851505f73729011e7f4bb205dfc8227798184e83))
+
 ## [1.2.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.1.0...nemotron-opencode/v1.2.0) (2027-01-02)
 
 
