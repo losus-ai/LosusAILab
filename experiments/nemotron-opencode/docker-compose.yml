@@ -8,6 +8,7 @@ name: nemotron-local
 networks:
   llm-net:
     internal: true        # no route to the internet
+  edge:                   # used only by the opt-in gateway
 
 volumes:
   hf-cache:
@@ -49,12 +50,21 @@ services:
       --served-model-name nemotron-3-nano
       --host 0.0.0.0 --port 8000
       --trust-remote-code
-      --max-model-len 65536
+      --max-model-len ${MAX_LEN:-131072}
       --gpu-memory-utilization 0.6
       --enable-auto-tool-choice
       --tool-call-parser ${TOOL_PARSER:-qwen3_coder}
       --reasoning-parser-plugin /root/.cache/huggingface/plugins/nano_v3_reasoning_parser.py
       --reasoning-parser nano_v3
+    restart: unless-stopped
+
+  gateway:                # opt-in relay so your own machines can reach the model
+    profiles: [tailnet]
+    image: alpine/socat:1.8.0.3
+    networks: [llm-net, edge]
+    ports:
+      - "${TAILNET_IP:-127.0.0.1}:8000:8000"   # never 0.0.0.0: the model has no password
+    command: TCP-LISTEN:8000,fork,reuseaddr TCP:vllm:8000
     restart: unless-stopped
 
   opencode:

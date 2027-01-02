@@ -10,7 +10,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Spark vLLM",
       "options": { "baseURL": "http://vllm:8000/v1" },
-      "models": { "nemotron-3-nano": { "name": "Nemotron 3 Nano" } }
+      "models": { "nemotron-3-nano": { "name": "Nemotron 3 Nano", "limit": { "context": 131072, "output": 8192 } } }
     }
   }
 }

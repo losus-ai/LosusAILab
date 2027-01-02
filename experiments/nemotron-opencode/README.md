@@ -25,6 +25,20 @@ Status: tested on a DGX Spark, 2027-01-01.
 - `--gpu-memory-utilization 0.6` leaves room for other GPU containers.
 - Requires native Docker with the NVIDIA runtime (not Docker Desktop).
 
+## Quick start
+- `zsh run.zsh` starts the model and opens OpenCode in the container, with no internet route. `zsh run.zsh stop` frees the GPU.
+- `zsh run.zsh share` also makes the model reachable from your other machines over Tailscale.
+- `share` adds a relay on the Spark's Tailscale address. The model has no password, so any device your tailnet
+  allows can use it. The model and the container's OpenCode stay without an internet route.
+
+## On your whole project root
+`zsh root.zsh` opens the container's OpenCode on `~/LosusAI/Projects` (or `ROOT=...`). `zsh root.zsh check` proves
+the hidden files read as empty and there is no internet.
+- Files and folders with secret-like names, and every `.git`, are hidden. Your global `CLAUDE.md` rules are loaded.
+- It asks before each shell command or edit. The container has no `git`, Python, Docker or database tools.
+- Not covered: a secret pasted into an ordinary file, and files created or renamed after it starts.
+- The context window is now 131072 (`MAX_LEN`). The results above were measured at 65536.
+
 ## Test requests
 `http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
 `zsh http/tunnel.zsh` first (on the machine that runs the client), with `vllm` up.
