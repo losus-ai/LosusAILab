@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.4.0...nemotron-opencode/v1.5.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** add a /plan-bash command ([10a6ab1](https://github.com/losus-ai/LosusAILab/commit/10a6ab19cbee6550e6cedfe9780d521d019030af))
+
 ## [1.4.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.3.0...nemotron-opencode/v1.4.0) (2027-01-02)
 
 
