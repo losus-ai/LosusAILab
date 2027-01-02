@@ -57,7 +57,8 @@ if top.exists():
 
 config = json.loads(pathlib.Path("opencode/opencode.json").read_text())
 config["instructions"] = ["/home/node/rules/*.md"]
-config["permission"] = {"bash": "ask", "edit": "ask", "webfetch": "deny"}
+config["permissions"] = [{"action": a, "resource": "*", "effect": e} for a, e in  # last match wins
+                         [("shell", "ask"), ("edit", "ask"), ("webfetch", "deny"), ("websearch", "deny")]]
 (out / "opencode.json").write_text(json.dumps(config, indent=2))
 (out / "masked.txt").write_text("".join(inside(p) + "\n" for p in sorted(files | dirs)))
 

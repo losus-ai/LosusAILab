@@ -1,15 +1,14 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "share": "disabled",
-  "autoupdate": false,
+  "update": "disable",
   "enabled_providers": ["spark"],
   "model": "spark/nemotron-3-nano",
-  "small_model": "spark/nemotron-3-nano",
-  "provider": {
+  "providers": {
     "spark": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Spark vLLM",
-      "options": { "baseURL": "http://vllm:8000/v1" },
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://vllm:8000/v1", "apiKey": "unused" },
       "models": { "nemotron-3-nano": { "name": "Nemotron 3 Nano", "limit": { "context": 131072, "output": 8192 } } }
     }
   }

@@ -19,7 +19,7 @@ Serve a Nemotron 3 model on a DGX Spark with vLLM and drive it from OpenCode in 
 
 - `vllm`: image `vllm/vllm-openai:v0.20.0`, model `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8`, served as `nemotron-3-nano`, port 8000 inside `llm-net` only.
 - `download`: one-time weight fetch (profile `download`, has internet).
-- `opencode`: Node image with `opencode-ai`, config pointing at `http://vllm:8000/v1`.
+- `opencode`: Node image with `@opencode/cli` (OpenCode 2.x), config pointing at `http://vllm:8000/v1`.
 
 ### Requirements
 

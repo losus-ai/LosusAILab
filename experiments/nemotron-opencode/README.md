@@ -6,6 +6,9 @@ network with no internet route.
 Status: tested on a DGX Spark, 2027-01-01.
 
 ## Results
+OpenCode is now 2.7.0. Checked on 2027-01-01, offline: it fixed a one-line bug, `root.zsh check` passed, the global
+rules loaded and a shell command with nobody to approve it was refused. The measurements below are from 1.19.6.
+
 - vLLM `v0.20.0` serves the FP8 checkpoint at 65536 context; with `--gpu-memory-utilization 0.6` it took about 73 GiB.
 - `/v1/models` and a chat completion answered from a container on `llm-net`.
 - OpenCode 1.19.6 wrote a `slugify` function that passed its three tests, in under a minute.

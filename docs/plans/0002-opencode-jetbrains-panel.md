@@ -25,7 +25,7 @@ Use the local Nemotron + OpenCode stack from inside a JetBrains IDE through the 
 
 - [ ] Read the plugin's full listing and repository: required OpenCode version and binary name, whether it launches OpenCode itself or connects to a URL, how it passes port and password, supported IDE versions
 - [ ] Record where the JetBrains IDE runs and which IDE and version (Mac local, Remote Development to the Spark, or on the Spark)
-- [ ] Confirm from the 2.x migration session which OpenCode version and binary the experiment uses
+- [x] Confirm from the 2.x migration session which OpenCode version and binary the experiment uses
 - [ ] Check how 2.x starts its server (shared background service vs `web` command), what it listens on, and whether it makes outbound calls
 - [ ] Check how the plugin maps the IDE project path to the OpenCode working directory, given the container mounts `/workspace`
 - [ ] Note the Marketplace plugin's trust: publisher, source repo, last update. It will see project files and talk to a local server
@@ -51,4 +51,5 @@ Candidate paths, to be confirmed or dropped by the checks above:
 ## Notes
 
 - An older, separate JetBrains plugin ([OpenCode UI on GitHub](https://github.com/LaiZhou/OpenCode_UI), plugin 29744) targets the `opencode` 1.x CLI. It is a fallback if the web panel does not fit, and is not part of this plan.
+- OpenCode version and binary (from [plan 0003](0003-opencode-2x-migration.md)): 2.7.0, command `opencode`.
 - Result log: record each verification as confirmed or not reproduced.
