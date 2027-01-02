@@ -12,6 +12,7 @@ out=${XDG_RUNTIME_DIR:-$HOME/.cache}/nemotron-root
 mkdir -p -m 700 $out
 
 python3 -I root_mounts.py $WORKSPACE $out
+session=$(<$out/last-run)/session.json
 zsh run.zsh start
 dc() { docker --context default compose -f docker-compose.yml -f $out/override.json "$@" }
 dc build -q opencode
@@ -28,5 +29,8 @@ if [[ $1 == check ]]; then
     node -e "fetch(\"https://1.1.1.1\",{signal:AbortSignal.timeout(8000)}).then(()=>{console.log(\"internet: REACHABLE\");process.exit(1)}).catch(()=>console.log(\"internet: blocked\"))"
     [ $bad -eq 0 ]'
 else
-  dc run --rm opencode "$@"
+  rc=0
+  dc run --rm opencode "$@" || rc=$?
+  python3 -I exit_check.py $session || rc=1
+  exit $rc
 fi

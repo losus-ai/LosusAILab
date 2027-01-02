@@ -38,7 +38,10 @@ rules loaded and a shell command with nobody to approve it was refused. The meas
 `zsh root.zsh` opens the container's OpenCode on `~/LosusAI/Projects` (or `ROOT=...`). `zsh root.zsh check` proves
 the hidden files read as empty and there is no internet.
 - Files and folders with secret-like names, and every `.git`, are hidden. Your global `CLAUDE.md` rules are loaded.
-- It asks before each shell command or edit. The container has no `git`, Python, Docker or database tools.
+- It asks before each shell command or edit. The container has no `git`, Docker or database tools.
+- If you have the Claude Code plugins `plan-bash`, `bug-bash`, `planning-docs` and `docs-hub`, their skills and a
+  `/docs-check <path/to/docs>` command are added. The container compares with a copy of the docs as committed when
+  it started, never `.git`. When you exit, the same check runs on the host for docs with uncommitted changes.
 - Not covered: a secret pasted into an ordinary file, and files created or renamed after it starts.
 - The context window is now 131072 (`MAX_LEN`). The results above were measured at 65536.
 
