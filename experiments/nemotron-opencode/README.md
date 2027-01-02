@@ -23,8 +23,10 @@ These are small tasks, not a measure of larger agent work.
 4. Coding agent: `docker compose run --rm opencode`
 
 ## Notes
-- vLLM has no published ports. Put other containers on `llm-net` to reach it. The Spark host can
-  also reach it by container IP.
+- vLLM has no published ports. Put other containers on `llm-net` to reach it. `run.zsh` also starts a relay that puts the
+  model on the Spark's `localhost:8000`; it stays until `zsh run.zsh stop`. The model has no password.
+- To have the relay listen on your Tailscale address instead, add `TAILNET_IP=<output of tailscale ip -4>` to `.env`.
+  Every device your tailnet rules allow can then use the model. To move a running relay, `zsh run.zsh stop` first.
 - `--gpu-memory-utilization 0.6` leaves room for other GPU containers.
 - Requires native Docker with the NVIDIA runtime (not Docker Desktop).
 
@@ -82,9 +84,9 @@ server yet ([plugin issue #26](https://github.com/moritzfl/intellij-opencode-web
 ![The OpenCode panel loaded in PyCharm with Nemotron 3 Nano selected and a prompt typed](images/opencode-web-panel.png)
 
 ## Test requests
-`http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
-`zsh http/tunnel.zsh` first and leave it running, with `vllm` up. Run it on the machine that sends the requests: under
-JetBrains remote development that is the Spark, even when the IDE window is on a Mac.
+`http/*.http` holds requests for the IDE's HTTP client, sent to `localhost:8000`. The relay that `run.zsh` starts serves
+that on the Spark, which is also where requests run under JetBrains remote development. Without the relay, or from another
+machine, run `zsh http/tunnel.zsh` there and leave it running. With `TAILNET_IP` set, change `@host` to that address.
 
 From a shell on the Spark, `zsh http/curl.zsh` (or `chat "a question"`, or `tool`) sends the same kind of requests with
 `curl`, with no forward needed.

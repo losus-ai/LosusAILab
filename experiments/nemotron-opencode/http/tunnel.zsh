@@ -4,6 +4,10 @@
 # development), or another machine, which goes over SSH. Needs `docker compose up -d vllm` on the Spark.
 set -e
 spark=${SPARK:-spark-db62}
+if curl -sf -m 3 -o /dev/null http://localhost:8000/v1/models; then
+  echo "localhost:8000 already reaches the model; no forward needed."
+  exit
+fi
 find='id=$(docker --context default ps -q -f label=com.docker.compose.project=nemotron-local -f label=com.docker.compose.service=vllm)
 [ -n "$id" ] && docker --context default inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" $id'
 
