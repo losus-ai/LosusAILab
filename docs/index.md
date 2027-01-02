@@ -14,3 +14,6 @@ Docs for the LosusAILab repo: versioned local-LLM and agent experiments behind t
 - [0002 OpenCode Web Panel in JetBrains](plans/0002-opencode-jetbrains-panel.md)
 - [0003 OpenCode 2.x migration](plans/0003-opencode-2x-migration.md)
 - [TODO](plans/TODO.md)
+
+## Process
+- [Running OpenCode only in its guarded container](process/guarded-opencode.md)

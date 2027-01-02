@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the compose override, config and rules that root.zsh runs OpenCode with.
 
-Usage: root_mounts.py ROOT OUTDIR. Secret-named files under ROOT are covered with /dev/null
+Usage: root_mounts.py ROOT OUTDIR [MOUNT_AT]. Secret-named files under ROOT are covered with /dev/null
 and secret-named folders with an empty tmpfs. It goes by name only: a secret pasted into an
 ordinary file stays readable.
 """
@@ -17,6 +17,11 @@ root = pathlib.Path(sys.argv[1]).resolve()
 out = pathlib.Path(sys.argv[2])
 if not root.is_dir():
     sys.exit(f"not a folder: {root}")
+home_dir = pathlib.Path.home().resolve()
+if (home_dir.is_relative_to(root)  # /, /home or your home folder
+        or (root.is_relative_to(home_dir) and root.relative_to(home_dir).parts[0].startswith("."))
+        or {part.lower() for part in root.parts} & set(DIRS)):
+    sys.exit(f"refusing to open {root}: it is or holds private files. Start in a project folder.")
 
 def secret(name):
     return any(fnmatch.fnmatchcase(name.lower(), p) for p in FILES)
@@ -40,7 +45,8 @@ for here, subdirs, names in os.walk(root):
         elif real.is_relative_to(root) and real.is_dir():
             dirs.add(str(real))
 
-inside = lambda p: "/workspace/" + os.path.relpath(p, root)
+at = sys.argv[3] if len(sys.argv) > 3 else "/workspace"  # where ROOT appears in the container
+inside = lambda p: at + "/" + os.path.relpath(p, root)
 esc = lambda s: s.replace("$", "$$")  # compose would expand $
 volumes = [{"type": "bind", "source": "/dev/null", "target": esc(inside(f)), "read_only": True}
            for f in sorted(files)]
@@ -130,7 +136,7 @@ for candidate in sorted(candidates):
 (run / "session.json").write_text(json.dumps({"root": str(root), "checker": str(checker) if checker else None, "repos": repos}))
 (out / "last-run").write_text(str(run))
 volumes.append({"type": "bind", "source": esc(str(copies.resolve())), "target": "/home/node/baseline", "read_only": True})
-environment = {"DOCS_CHECK_BASELINE": "/home/node/baseline", "DOCS_CHECK_WORKSPACE": "/workspace"}
+environment = {"DOCS_CHECK_BASELINE": "/home/node/baseline", "DOCS_CHECK_WORKSPACE": at}
 
 (out / "override.json").write_text(json.dumps({"services": {"opencode": {"volumes": volumes, "environment": environment}}}))
 print(f"Hiding {len(files)} files and {len(dirs)} folders under {root}")

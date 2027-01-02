@@ -7,7 +7,7 @@ _Archived 2027-01-01 — see [docs/plans/archive/0001-nemotron-opencode.md](arch
 ## 0002 OpenCode Web Panel in JetBrains
 
 - [ ] Read the plugin's full listing and repository: required OpenCode version and binary name, whether it launches OpenCode itself or connects to a URL, how it passes port and password, supported IDE versions
-- [ ] Record where the JetBrains IDE runs and which IDE and version (Mac local, Remote Development to the Spark, or on the Spark)
+- [x] Record where the JetBrains IDE runs and which IDE and version (Mac local, Remote Development to the Spark, or on the Spark)
 - [x] Confirm from the 2.x migration session which OpenCode version and binary the experiment uses
 - [ ] Check how 2.x starts its server (shared background service vs `web` command), what it listens on, and whether it makes outbound calls
 - [ ] Check how the plugin maps the IDE project path to the OpenCode working directory, given the container mounts `/workspace`

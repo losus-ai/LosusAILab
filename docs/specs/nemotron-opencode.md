@@ -41,3 +41,7 @@ Verify, do not assume.
 - Whether OpenCode needs any network at startup, and which config keys disable its sharing, autoupdate, and model catalog fetch.
 - Whether Nano 30B-A3B is good enough at agentic tool calling with OpenCode.
 - Whether a Claude Code route (Anthropic Messages endpoint) is wanted as a second experiment.
+
+## Related docs
+
+- [Running OpenCode only in its guarded container](../process/guarded-opencode.md)

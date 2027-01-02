@@ -74,4 +74,4 @@ services:
     stdin_open: true
     tty: true
     volumes:
-      - ${WORKSPACE:-./workspace}:/workspace
+      - ${WORKSPACE:-./workspace}:${MOUNT_AT:-/workspace}

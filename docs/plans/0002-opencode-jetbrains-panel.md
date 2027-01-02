@@ -24,7 +24,7 @@ Use the local Nemotron + OpenCode stack from inside a JetBrains IDE through the 
 ### Verify first (build nothing yet)
 
 - [ ] Read the plugin's full listing and repository: required OpenCode version and binary name, whether it launches OpenCode itself or connects to a URL, how it passes port and password, supported IDE versions
-- [ ] Record where the JetBrains IDE runs and which IDE and version (Mac local, Remote Development to the Spark, or on the Spark)
+- [x] Record where the JetBrains IDE runs and which IDE and version (Mac local, Remote Development to the Spark, or on the Spark)
 - [x] Confirm from the 2.x migration session which OpenCode version and binary the experiment uses
 - [ ] Check how 2.x starts its server (shared background service vs `web` command), what it listens on, and whether it makes outbound calls
 - [ ] Check how the plugin maps the IDE project path to the OpenCode working directory, given the container mounts `/workspace`
@@ -62,4 +62,10 @@ Findings from 2027-01-01 (PyCharm 2026.3.1 remote development to the Spark, plug
 - A wrapper script set as that path ran the 1.19.6 server in the offline container, at the same project path as on the host, with secret files hidden and a relay on `127.0.0.1`. Tested on the Spark without the IDE: the web page loaded, the model replied and there was no internet route. It was never seen to load in the panel, and it was removed without being committed.
 - On 2.7.0, `opencode serve` starts the API and web server. The API required the password; the bare page did not.
 - The plugin's server on the host is not protected: no file hiding and no internet block.
+
+Findings on 2.7.0, same day (IDE: PyCharm 2026.3.1 on the Mac, remote development over SSH to the Spark):
+
+- `panel.zsh` set as the plugin's OpenCode path, in Dedicated Server mode, ran the server in the offline container. The plugin reported it started and loaded the page with status 200, but the panel showed "No OpenCode server found". The cause is unproven. Old browser data for port 4096 is a guess; the relay now uses 47096, and the panel has not been confirmed to work on it.
+- A signed-in headless Chrome on the Spark opened the same web app on the project, with the local model.
+- `web.zsh` serves the web app on the Spark's Tailscale address, password protected. The owner confirmed it works in a browser on the Mac. It is a route outside the plugin, not yet recorded as the chosen path.
 - Result log: record each verification as confirmed or not reproduced.

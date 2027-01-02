@@ -45,6 +45,10 @@ the hidden files read as empty and there is no internet.
 - Not covered: a secret pasted into an ordinary file, and files created or renamed after it starts.
 - The context window is now 131072 (`MAX_LEN`). The results above were measured at 65536.
 
+## Keep `opencode` guarded on the host
+Remove any host install and link `opencode-guarded.zsh` as `~/.local/bin/opencode`, so the command always starts the
+container. For the web app in a browser on another Tailscale device, run `web.zsh` from the project folder. Steps and limits: [guarded OpenCode](../../docs/process/guarded-opencode.md).
+
 ## Test requests
 `http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
 `zsh http/tunnel.zsh` first (on the machine that runs the client), with `vllm` up.
