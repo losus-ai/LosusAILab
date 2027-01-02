@@ -27,6 +27,7 @@ for (( i = 1; i <= $#args; i++ )); do
 done
 
 cd $here
+source ./env.zsh
 export WORKSPACE=$root MOUNT_AT=$root
 {
   python3 -I root_mounts.py $root $out $root

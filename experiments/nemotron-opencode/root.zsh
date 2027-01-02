@@ -7,6 +7,7 @@
 # Files created or renamed after it starts are not hidden. Restart it to hide them.
 set -e
 cd ${0:A:h}
+source ./env.zsh
 export WORKSPACE=${${ROOT:-$HOME/LosusAI/Projects}:A}
 out=${XDG_RUNTIME_DIR:-$HOME/.cache}/nemotron-root
 mkdir -p -m 700 $out

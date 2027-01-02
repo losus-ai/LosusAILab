@@ -17,15 +17,24 @@ On OpenCode 2.7.0, offline:
 These are small tasks, not a measure of larger agent work.
 
 ## Run
-1. `cp .env.example .env` and set `HF_TOKEN` if needed. The parsers default to the model card's values.
-2. Download weights once (needs internet): `docker compose --profile download run --rm download`
-3. Start the model (offline): `docker compose up -d vllm`
-4. Coding agent: `docker compose run --rm opencode`
+1. Put your settings in a file outside the repo, and set `HF_TOKEN` there if needed. The parsers default to the model card's values.
+   ```zsh
+   mkdir -p ~/.config/losus-ai/nemotron-opencode
+   cp -n .env.example ~/.config/losus-ai/nemotron-opencode/.env
+   chmod 600 ~/.config/losus-ai/nemotron-opencode/.env
+   ```
+   The scripts use that file when it exists, and `.env` in this folder otherwise.
+2. Download weights once (needs internet): `zsh run.zsh download`
+3. Start the model (offline): `zsh run.zsh start`
+4. Coding agent: `zsh run.zsh`
+
+A `docker compose` command typed by hand does not see the outside file unless you add
+`--env-file ~/.config/losus-ai/nemotron-opencode/.env`.
 
 ## Notes
 - vLLM has no published ports. Put other containers on `llm-net` to reach it. `run.zsh` also starts a relay that puts the
   model on the Spark's `localhost:8000`; it stays until `zsh run.zsh stop`. The model has no password.
-- To have the relay listen on your Tailscale address instead, add `TAILNET_IP=<output of tailscale ip -4>` to `.env`.
+- To have the relay listen on your Tailscale address instead, add `TAILNET_IP=<output of tailscale ip -4>` to your env file.
   Every device your tailnet rules allow can then use the model. To move a running relay, `zsh run.zsh stop` first.
 - `--gpu-memory-utilization 0.6` leaves room for other GPU containers.
 - Requires native Docker with the NVIDIA runtime (not Docker Desktop).

@@ -17,3 +17,4 @@ Docs for the LosusAILab repo: versioned local-LLM and agent experiments behind t
 
 ## Process
 - [Running OpenCode only in its guarded container](process/guarded-opencode.md)
+- [Keeping `.env` secrets away from coding agents](process/env-secrets.md)

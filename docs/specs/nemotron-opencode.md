@@ -18,7 +18,7 @@ Serve a Nemotron 3 model on a DGX Spark with vLLM and drive it from OpenCode in 
 ### Components
 
 - `vllm`: image `vllm/vllm-openai:v0.20.0`, model `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8`, served as `nemotron-3-nano`, port 8000 inside `llm-net`; vLLM itself publishes nothing.
-- `gateway`: a relay on `llm-net` and an ordinary network, started by `run.zsh`. It publishes port 8000 on `127.0.0.1`, or on `TAILNET_IP` when `.env` sets it, never on all addresses. The model has no password.
+- `gateway`: a relay on `llm-net` and an ordinary network, started by `run.zsh`. It publishes port 8000 on `127.0.0.1`, or on `TAILNET_IP` when the env file sets it (`~/.config/losus-ai/nemotron-opencode/.env`, or `.env` in the experiment folder), never on all addresses. The model has no password.
 - `download`: one-time weight fetch (profile `download`, has internet).
 - `opencode`: Node image with `@opencode/cli` (OpenCode 2.x), config pointing at `http://vllm:8000/v1`.
 

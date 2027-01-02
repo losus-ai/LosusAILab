@@ -1,14 +1,18 @@
 #!/usr/bin/env zsh
 # Run on the Spark.  zsh run.zsh        start the model if needed, then open OpenCode
 #                    zsh run.zsh start  start the model only
+#                    zsh run.zsh download  fetch the weights, once (needs internet)
 #                    zsh run.zsh share  start it and offer it on your Tailscale address
 #                    zsh run.zsh stop   stop it and free the GPU
-# Starting also puts the model on localhost:8000, or on TAILNET_IP if .env sets it.
+# Starting also puts the model on localhost:8000, or on TAILNET_IP if the env file sets it (see env.zsh).
 set -e
 cd ${0:A:h}
+source ./env.zsh
 dc() { docker --context default compose "$@" }
 
 if [[ $1 == stop ]]; then dc --profile tailnet down; exit; fi
+
+if [[ $1 == download ]]; then dc --profile download run --rm download; exit; fi
 
 dc up -d vllm
 echo -n "Waiting for the model (a few minutes)"
