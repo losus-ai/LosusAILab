@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.7.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.6.0...nemotron-opencode/v1.7.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** accept a single env file, add env deny rules script ([a137496](https://github.com/losus-ai/LosusAILab/commit/a1374968e19f1bef1c63a551723df74c311e28af))
+* **nemotron-opencode:** read a single env file in ~/.config/losus-ai ([cdee83d](https://github.com/losus-ai/LosusAILab/commit/cdee83d52be75a217ab34ad0662fd74a970a9006))
+* **nemotron-opencode:** read settings from an env file outside the repo ([20f0798](https://github.com/losus-ai/LosusAILab/commit/20f07983303c84de86332e82c4725bb3d0d19776))
+
 ## [1.6.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.5.0...nemotron-opencode/v1.6.0) (2027-01-02)
 
 
