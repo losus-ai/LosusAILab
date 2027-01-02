@@ -14,7 +14,7 @@ Use the local Nemotron + OpenCode stack from inside a JetBrains IDE through the 
 ## Context
 
 - The Marketplace page describes the plugin as embedding the official OpenCode web UI in the IDE, with sessions scoped to the current project. The page did not state the required OpenCode version, how the plugin connects (launch vs URL, port, auth), or the supported IDE versions. The idea that it needs OpenCode 2.x is a hypothesis, not a finding.
-- OpenCode 1.x and 2.x are separate packages: `opencode-ai` (binary `opencode`) and `@opencode/cli` (binary `opencode2`). A separate session is migrating the experiment to 2.x; this plan depends on its outcome.
+- OpenCode 1.x and 2.x are separate packages: `opencode-ai` and `@opencode/cli`. The 2.x package installs both `opencode` and `opencode2`. The experiment has run 2.7.0 since release 1.2.0 ([plan 0003](0003-opencode-2x-migration.md)), so this plan can start.
 - OpenCode's web mode (1.x docs) serves a UI from `opencode web`, with `--port`, `--hostname` (default 127.0.0.1) and `OPENCODE_SERVER_PASSWORD` for auth. Re-check all of this for 2.x.
 - The experiment runs OpenCode inside a container on an internal-only Docker network ([offline networking ADR](../adr/0002-offline-networking.md)), which publishes no ports. A JetBrains IDE outside the container cannot reach it as is.
 - Unknown: where the IDE runs (Mac with files on the Spark, JetBrains Remote Development or Gateway to the Spark, or the Spark itself).
@@ -52,4 +52,14 @@ Candidate paths, to be confirmed or dropped by the checks above:
 
 - An older, separate JetBrains plugin ([OpenCode UI on GitHub](https://github.com/LaiZhou/OpenCode_UI), plugin 29744) targets the `opencode` 1.x CLI. It is a fallback if the web panel does not fit, and is not part of this plan.
 - OpenCode version and binary (from [plan 0003](0003-opencode-2x-migration.md)): 2.7.0, command `opencode`.
+- The idea is to start this once OpenCode 2.x is in place, which it now is.
+
+Findings from 2027-01-01 (PyCharm 2026.3.1 remote development to the Spark, plugin 2.17.0), to recheck on 2.x:
+
+- With OpenCode 1.19.6 on the host, the plugin started the server on `127.0.0.1:4096`, but the panel's page got `401` and did not load. The cause is unproven; a password not passed to the panel's browser under remote development is a guess.
+- The plugin's settings screen said its IDE commands require OpenCode 2.x.
+- The plugin has a setting for the OpenCode program path, and none was found for connecting to a running server. It started `opencode serve --hostname 127.0.0.1 --port 0 --print-logs` in the project folder, with `OPENCODE_SERVER_PASSWORD` and `OPENCODE_PASSWORD` in the environment.
+- A wrapper script set as that path ran the 1.19.6 server in the offline container, at the same project path as on the host, with secret files hidden and a relay on `127.0.0.1`. Tested on the Spark without the IDE: the web page loaded, the model replied and there was no internet route. It was never seen to load in the panel, and it was removed without being committed.
+- On 2.7.0, `opencode serve` starts the API and web server. The API required the password; the bare page did not.
+- The plugin's server on the host is not protected: no file hiding and no internet block.
 - Result log: record each verification as confirmed or not reproduced.
