@@ -47,7 +47,33 @@ the hidden files read as empty and there is no internet.
 
 ## Keep `opencode` guarded on the host
 Remove any host install and link `opencode-guarded.zsh` as `~/.local/bin/opencode`, so the command always starts the
-container. For the web app in a browser on another Tailscale device, run `web.zsh` from the project folder. Steps and limits: [guarded OpenCode](../../docs/process/guarded-opencode.md).
+container. Steps and limits: [guarded OpenCode](../../docs/process/guarded-opencode.md).
+
+## Use it from a Mac over Tailscale
+
+With Tailscale on both machines, run this on the Spark from the project folder you want open:
+
+```zsh
+zsh <repo>/experiments/nemotron-opencode/web.zsh
+```
+
+Wait for `server listening`, then open the link it prints in a browser on the Mac. The link holds a password that is new
+each run. Ctrl-C stops the server.
+
+### PyCharm panel (not working yet)
+
+The [OpenCode Web Panel](https://plugins.jetbrains.com/plugin/32384-opencode-web-panel) settings that were tried, in
+PyCharm on the Mac with remote development to the Spark:
+
+![OpenCode Web Panel settings: Dedicated Server, with a wrapper script as the custom executable path](images/opencode-web-panel-settings.png)
+
+The green `OpenCode 2.7.0` line only shows that the script answers `--version`. **The panel did not load with either
+script**, so use the browser above:
+
+| Custom path | Result |
+|---|---|
+| `panel.zsh` | The server started and the page loaded, but the panel showed "No OpenCode server found". |
+| A Tailscale variant, `panel-tailnet.zsh` (in the screenshot; not kept) | The plugin stopped waiting after 60 seconds: it did not accept the Tailscale address. |
 
 ## Test requests
 `http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
