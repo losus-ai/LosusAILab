@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.5.0...nemotron-opencode/v1.6.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** offer the model on localhost by default ([f2c8d07](https://github.com/losus-ai/LosusAILab/commit/f2c8d07a48db08b18ab2cb61fca431698fc192a4))
+
+
+### Bug Fixes
+
+* **nemotron-opencode:** make the HTTP requests run on the Spark and trim OpenCode's rules ([6544219](https://github.com/losus-ai/LosusAILab/commit/65442190621cb058157b3ec707f8cde521d077e6))
+
 ## [1.5.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.4.0...nemotron-opencode/v1.5.0) (2027-01-02)
 
 
