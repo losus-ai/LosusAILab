@@ -76,8 +76,8 @@ the web server stops; run `/docs-check` in the session.
 - **Secrets in ordinary files.** Hiding goes by file and folder name.
 - **Files created or renamed during a session.** They are not hidden until the next start.
 - **Other agents and editor plugins** that bring their own copy of OpenCode.
-- **The JetBrains Web Panel** panel inside PyCharm is not yet confirmed to work with this (use the browser above); see
-  [plan 0002](../plans/0002-opencode-jetbrains-panel.md).
+- **The JetBrains Web Panel** panel works with `panel.zsh` as its OpenCode path (plugin 2.17.1 or later); see
+  [the experiment README](../../experiments/nemotron-opencode/README.md).
 
 ## Troubleshooting
 

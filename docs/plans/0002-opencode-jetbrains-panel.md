@@ -1,6 +1,6 @@
 ---
 status: active
-date: 2027-01-01
+date: 2027-01-02
 specs: [specs/nemotron-opencode.md]
 adr: [adr/0002-offline-networking.md]
 ---
@@ -69,4 +69,7 @@ Findings on 2.7.0, same day (IDE: PyCharm 2026.3.1 on the Mac, remote developmen
 - A signed-in headless Chrome on the Spark opened the same web app on the project, with the local model.
 - `web.zsh` serves the web app on the Spark's Tailscale address, password protected. The owner confirmed it works in a browser on the Mac. It is a route outside the plugin, not yet recorded as the chosen path.
 - A variant of `panel.zsh` that listened on the Tailscale address did not work: the plugin reported that no server address was given within 60 seconds. That it accepts only `127.0.0.1` is inferred. The variant is kept as `panel-tailnet.zsh` for a later try.
+- Reported to the plugin's author: [intellij-opencode-web-panel issue #26](https://github.com/moritzfl/intellij-opencode-web-panel/issues/26). The author fixed it in 2.17.1.
+- 2027-01-02: with `ssh -N -L 47096:127.0.0.1:47096` from the Mac over Tailscale, the web app loads in the Mac browser, but the panel still shows "Can't reach OpenCode ... http://127.0.0.1:47096". The cause was in the plugin (see the next line). The owner reported the panel working in an IDE opened on the Spark.
+- 2027-01-02: with plugin 2.17.1 the panel loads on the Mac under remote development, with `panel.zsh` as the path and no port forwarding (confirmed by the owner). The plugin now authenticates on the IDE backend. Right after updating the plugin in a running IDE, "Goal failed to start" and "Couldn't load Settings" appeared; neither was reported after restarting the remote backend.
 - Result log: record each verification as confirmed or not reproduced.

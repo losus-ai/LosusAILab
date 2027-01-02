@@ -60,20 +60,19 @@ zsh <repo>/experiments/nemotron-opencode/web.zsh
 Wait for `server listening`, then open the link it prints in a browser on the Mac. The link holds a password that is new
 each run. Ctrl-C stops the server.
 
-### PyCharm panel (not working yet)
+### PyCharm panel
 
-The [OpenCode Web Panel](https://plugins.jetbrains.com/plugin/32384-opencode-web-panel) settings that were tried, in
-PyCharm on the Mac with remote development to the Spark:
+The [OpenCode Web Panel](https://plugins.jetbrains.com/plugin/32384-opencode-web-panel) works in PyCharm on the Mac,
+with remote development to the Spark, from plugin **2.17.1**. Earlier versions showed "No OpenCode server found".
 
-![OpenCode Web Panel settings: Dedicated Server, with a wrapper script as the custom executable path](images/opencode-web-panel-settings.png)
+1. Install or update the plugin to 2.17.1 or later, then restart the IDE's remote backend.
+2. In its settings choose **Dedicated Server**, and set the custom path to `panel.zsh` in this folder.
+3. Open the panel.
 
-The green `OpenCode 2.7.0` line only shows that the script answers `--version`. **The panel did not load with either
-script**, so use the browser above:
+![OpenCode Web Panel settings: Dedicated Server with a custom executable path](images/opencode-web-panel-settings.png)
 
-| Custom path | Result |
-|---|---|
-| `panel.zsh` | The server started and the page loaded, but the panel showed "No OpenCode server found". |
-| A Tailscale variant, `panel-tailnet.zsh` (in the screenshot) | The plugin stopped waiting after 60 seconds: it did not accept the Tailscale address. |
+Use `panel.zsh`, not the `panel-tailnet.zsh` shown in the screenshot: the plugin does not accept a Tailscale address
+and gives up after 60 seconds.
 
 ## Test requests
 `http/*.http` holds requests for the IDE's HTTP client. vLLM publishes no ports, so run
