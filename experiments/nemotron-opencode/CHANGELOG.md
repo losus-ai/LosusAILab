@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.1.0...nemotron-opencode/v1.2.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** upgrade to OpenCode 2.7.0 ([9f6075f](https://github.com/losus-ai/LosusAILab/commit/9f6075f161c975fad529dd108ac22b87842d68fd))
+
 ## [1.1.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.0.0...nemotron-opencode/v1.1.0) (2027-01-02)
 
 
