@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/losus-ai/LosusAILab/compare/nemotron-opencode/v1.0.0...nemotron-opencode/v1.1.0) (2027-01-02)
+
+
+### Features
+
+* **nemotron-opencode:** add run scripts, Tailscale sharing and project-root mode ([557bb03](https://github.com/losus-ai/LosusAILab/commit/557bb03dee5281f4f1c00601257bd5fcc46eacd7))
+
 ## 1.0.0 (2027-01-01)
 
 
