@@ -61,8 +61,8 @@ as `.env.local` inside a project, deny `*.env.*` as well, which also blocks `.en
    }
    ```
 
-   [`deny-env-reads.zsh`](../../scripts/deny-env-reads.zsh) adds these for you, keeping your other settings
-   and saving a backup:
+   [`deny-env-reads.zsh`](../../scripts/deny-env-reads.zsh) adds these for you, and the OpenCode
+   rules [below](#a-backstop-for-opencode-started-without-the-guard), keeping your other settings and saving backups:
 
    ```zsh
    zsh scripts/deny-env-reads.zsh
@@ -74,7 +74,8 @@ as `.env.local` inside a project, deny `*.env.*` as well, which also blocks `.en
 
 ## A backstop for OpenCode started without the guard
 
-In `~/.config/opencode/opencode.json` (the last matching rule wins):
+`zsh scripts/deny-env-reads.zsh` adds these to `~/.config/opencode/opencode.json`, at the end because the last
+matching rule wins:
 
 ```json
 {
